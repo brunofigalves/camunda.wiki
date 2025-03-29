@@ -53,7 +53,13 @@ One of the possible solutions is to allow empty input mappings as already suppor
 
 Therefore, this ticket aims to make the `source` attribute optional by denoting that no mapping shall take place for that variable (e.g. `FOO`).
 
-# Changes to the source code files
+# Source code files
+
+
+# Design of the fix
+
+
+# Fix source code
 
 The required change is only focused on the Zeebe workflow engine. So going through the steps:
 
@@ -61,9 +67,13 @@ The required change is only focused on the Zeebe workflow engine. So going throu
 
 This was the very first change by adapting the `ZeebeInputImpl` class to make the source attribute not required and add a new method to the `ZeebeVariablesMappingBuilder` interface to support this new way of creating input instances without passing the `source` and make it null by default
 
-![image](https://github.com/user-attachments/assets/a3b0118b-26ea-42e2-a377-05c6581991b6)
+<p align="center">
+    <img src="https://github.com/user-attachments/assets/a3b0118b-26ea-42e2-a377-05c6581991b6" height="250">
+</p>
 
-![image](https://github.com/user-attachments/assets/1ab90ea9-5ea7-43e6-a8a5-65837488c892)
+<p align="center">
+    <img src="https://github.com/user-attachments/assets/1ab90ea9-5ea7-43e6-a8a5-65837488c892" height="263">
+</p>
 
 At the end of this step, the unit tests were adapted to cope with these changes.
 
@@ -73,9 +83,13 @@ In this step, it was necessary to ensure that the engine could cope with the cha
 
 The `NullExpression` class intends to represent a null expression in Friendly Enough Expression Language (FEEL) [4].
 
-![image](https://github.com/user-attachments/assets/a51bbf43-6731-4734-a4d8-2e1aa29ade99)
+<p align="center">
+    <img src="https://github.com/user-attachments/assets/a51bbf43-6731-4734-a4d8-2e1aa29ade99" height="510">
+</p>
 
-![image](https://github.com/user-attachments/assets/fe3cd649-4302-49e8-8a31-50a960c9aa55)
+<p align="center">
+    <img src="https://github.com/user-attachments/assets/fe3cd649-4302-49e8-8a31-50a960c9aa55" height="500">
+</p>
 
 At the end of this step, the unit tests were adapted to cope with these changes.
 
@@ -83,11 +97,15 @@ At the end of this step, the unit tests were adapted to cope with these changes.
 
 Last, when a BPMN is being deployed, there are a couple of validations to be performed by the `ZeebeRuntimeValidators` class, and one of them was to check that a `ZeebeInput` instance can not have an empty string. So, based on the previous changes and the intended outcome, it was removed.
 
-![image](https://github.com/user-attachments/assets/3e148ca1-b0b9-464b-b49e-6ae53b653831)
+<p align="center">
+    <img src="https://github.com/user-attachments/assets/3e148ca1-b0b9-464b-b49e-6ae53b653831" height="415">
+</p>
 
-# Design of the fix
+# Submit the fix
 
-## References
+- https://github.com/camunda/camunda/pull/29986
+
+# References
 
 - [1] https://docs.camunda.io/docs/8.7/components/concepts/variables/
 - [2] https://github.com/camunda/camunda/issues/11163
