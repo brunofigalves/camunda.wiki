@@ -55,22 +55,41 @@ Therefore, this ticket aims to make the `source` attribute optional by denoting 
 
 # Changes to the source code files
 
-The required change is only focused on Zeebe workflow engine. So going through step:
+The required change is only focused on the Zeebe workflow engine. So going through the steps:
 
 1. Changing the BPMN model
 
 This was the very first change by adapting the `ZeebeInputImpl` class to make the source attribute not required and add a new method to the `ZeebeVariablesMappingBuilder` interface to support this new way of creating input instances without passing the `source` and make it null by default
 
-[print screen]
+![image](https://github.com/user-attachments/assets/a3b0118b-26ea-42e2-a377-05c6581991b6)
 
-At the end of this first step, the unit tests were adapted to cope with these changes.
+![image](https://github.com/user-attachments/assets/1ab90ea9-5ea7-43e6-a8a5-65837488c892)
+
+At the end of this step, the unit tests were adapted to cope with these changes.
 
 2. Adaptation of the BPMN engine to support the model
 
-In this step, it was necessary to ensure that the engine could cope with the changes performed on the model module. So, 
+In this step, it was necessary to ensure that the engine could cope with the changes performed on the model module. So, the `VariableMappingTransformer` was adapted to perform a conditional logic when the `source` attribute does not exist and map it internally to a `NullExpression` instance.
+
+The `NullExpression` class intends to represent a null expression in Friendly Enough Expression Language (FEEL) [4].
+
+![image](https://github.com/user-attachments/assets/a51bbf43-6731-4734-a4d8-2e1aa29ade99)
+
+![image](https://github.com/user-attachments/assets/fe3cd649-4302-49e8-8a31-50a960c9aa55)
+
+At the end of this step, the unit tests were adapted to cope with these changes.
+
+2. Adaptation of the BPMN engine to support the deployment
+
+Last, when a BPMN is being deployed, there are a couple of validations to be performed by the `ZeebeRuntimeValidators` class, and one of them was to check that a `ZeebeInput` instance can not have an empty string. So, based on the previous changes and the intended outcome, it was removed.
+
+![image](https://github.com/user-attachments/assets/3e148ca1-b0b9-464b-b49e-6ae53b653831)
+
+# Design of the fix
 
 ## References
 
-[1] https://docs.camunda.io/docs/8.7/components/concepts/variables/
-[2] https://github.com/camunda/camunda/issues/11163
-[2] https://docs.camunda.org/manual/7.19/user-guide/process-engine/variables/#input-output-variable-mapping
+- [1] https://docs.camunda.io/docs/8.7/components/concepts/variables/
+- [2] https://github.com/camunda/camunda/issues/11163
+- [3] https://docs.camunda.org/manual/7.19/user-guide/process-engine/variables/#input-output-variable-mapping
+- [4] https://docs.camunda.io/docs/8.7/components/modeler/feel/what-is-feel/
