@@ -148,7 +148,7 @@ The `NullExpression` class intends to represent a null expression in Friendly En
 
 At the end of this step, the unit tests were adapted to cope with these changes.
 
-2. Adaptation of the BPMN engine to support the deployment
+3. Adaptation of the BPMN engine to support the deployment
 
 Last, when a BPMN is being deployed, there are a couple of validations to be performed by the `ZeebeRuntimeValidators` class, and one of them was to check that a `ZeebeInput` instance can not have an empty string. So, based on the previous changes and the intended outcome, it was removed.
 
