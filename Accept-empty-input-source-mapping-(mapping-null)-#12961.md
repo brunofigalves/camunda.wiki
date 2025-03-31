@@ -161,7 +161,7 @@ Last, when a BPMN is being deployed, there are a couple of validations to be per
 The following pull request was submitted on the Camunda 8 GitHub project:
 - https://github.com/camunda/camunda/pull/29986
 
-It is worth mentioning that the Camunda team provided good support during the development phase. All the raised questions were answered, and they helped me through the implementation. At the final stage, we struggled to get the PR merged because of the CI pipelines where many checks are performed to ensure the code quality.
+It is worth mentioning that the Camunda team provided good support during the development phase. All the raised questions were answered, and they helped me through the implementation. At the final stage, we struggled to get the PR merged because of the CI pipelines where many checks are performed to ensure the code quality, branching strategy, and so forth, but we got it merged. Thus, this feature will be released in the 8.8 version, and there are some chances to backport it to previous Zeebe versions.
 
 # References
 
