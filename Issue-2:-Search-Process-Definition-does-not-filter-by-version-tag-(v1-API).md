@@ -36,7 +36,7 @@ Unit tests:
 - `ElasticsearchProcessDefinitionDaoTest.java`
 - `OpensearchProcessDefinitionDaoTest.java`
 
-Acceptance tests:
+Integration tests:
 
 - `ProcessDefinitionDaoIT.java`
 
@@ -46,7 +46,7 @@ Acceptance tests:
 
 # Submit the fix
 
-After fixing the issue, a pull request was opened on the project's GitHub and can be found [here](https://github.com/camunda/camunda/pull/30398). After some quick feedback from the Camunda team, some requested changes were made and a new acceptance test was added, and the pull request was accepted.
+After fixing the issue, a pull request was opened on the project's GitHub and can be found [here](https://github.com/camunda/camunda/pull/30398). After some quick feedback from the Camunda team, some requested changes were made and a new acceptance test was added, and the pull request was accepted. Although the changes were accepted, the pull request has not been merged yet, due to some issues in the CI pipeline that don't stem from the pull request's changes.
 
 # References
 
