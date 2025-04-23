@@ -1,14 +1,22 @@
 # The Issue
 
-Issue: https://github.com/camunda/camunda/issues/30374
+The explored issue can be found [here](https://github.com/camunda/camunda/issues/30374), and it is a bug regarding the api. More specifically, this bug occurs when calling the `/v1/process-definitions/search` endpoint while using a `versionTag` filter, making it so that the filter is ignored in the search process.
+
+At the moment the issue was created, calling the api with a `versionTag` filter would return process definitions, despite having different version tags. The intended behaviour would be that the call returns only process definitions with the filtered version tag.
 
 -----WIP-------
 
 ## Desired solution
 
+The suggested solution was to add a filter for `versionTag` in the method `buildFiltering`, where the filter for the api call is created, in files `ElasticsearchProcessDefinitionDao` and `OpensearchProcessDefinitionDao`.
+
 -----WIP-------
 
 # Requirements
+
+>As a user
+>
+>I want to be able to fetch a process definition based on their version tag
 
 -------WIP------
 
@@ -18,7 +26,19 @@ Issue: https://github.com/camunda/camunda/issues/30374
 
 # Source code files
 
----------WIP---------
+The source files modified on this issue were:
+
+- `ElasticsearchProcessDefinitionDao.java`
+- `OpensearchProcessDefinitionDao.java`
+
+Unit tests:
+
+- `ElasticsearchProcessDefinitionDaoTest.java`
+- `OpensearchProcessDefinitionDaoTest.java`
+
+Acceptance tests:
+
+- `ProcessDefinitionDaoIT.java`
 
 # Fix source code
 
@@ -26,8 +46,9 @@ Issue: https://github.com/camunda/camunda/issues/30374
 
 # Submit the fix
 
------------WIP-----------
+After fixing the issue, a pull request was opened on the project's GitHub and can be found [here](https://github.com/camunda/camunda/pull/30398). After some quick feedback from the Camunda team, some requested changes were made and a new acceptance test was added, and the pull request was accepted.
 
 # References
 
--------WIP--------------
+- https://github.com/camunda/camunda/issues/30374
+- https://github.com/camunda/camunda/blob/main/CONTRIBUTING.md
