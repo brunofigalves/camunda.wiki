@@ -14,7 +14,30 @@ We rate the maintainability of this project as X. The source code is modular and
 
 ## 1. Source Code Quality
 
-WIP - @Bruno
+The project is structured in several modules, which is good since each module isolates different responsibilities. However, it is not clear the responsibilities of each model and how they interact between them. This fact created additional difficulties in understanding what is intended in some of the opened issues since it is not easy to figure out which parts are required to change, despite most of them being labeled with the module where changes might be required.
+
+When comparing with similar frameworks like Flowable, the differences are clear, and we can see that the name of each Flowable module helps new contributors to get the overall picture of the project. So, let's take the DMN modules as an example. 
+
+While in Flowable, the modules are well identified, and it is clear where the engine model, API, XML parser, or framework integrations (e.g., Spring) are, as we can see in the following figure.
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/0e0de548-7985-4ede-9f80-5ee5670d95a7" width="200"/>
+</p>
+
+In Camunda, the modules are not self-explanatory. For instance, the DMN modules are inside the Zeebe, and it looks like this module is only responsible for the workflow part, so that APIs to manage or search for process instances are a part of it, but it is not clear where.
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/2031aa1c-d69b-45fc-aeae-cf94bbcd53e5" width="200"/>
+</p>
+
+This forced us to perform some reverse engineering to understand some flows so that we could contribute to one of the issues raised.
+
+Besides that, the quality process seems very accurate, with several tests covering the code. It is fair to say that for each contribution, most of the lines of code were adding new test scenarios. At the same time, it looks like the project has a very mature Continuous Integration (CI) pipeline based on GitHub Actions with all the checks running when a pull request (PR) is opened and blocking the merging until all checks are passing.
+
+Some of these checks are important to keep the health of the source code. Since this is an open-source project, they have many contributors, so it is important to ensure that some practices are aligned in terms of:
+- Dependency Management
+- Code Formatting
+- Etc.
 
 ## 2. Documentation
 
