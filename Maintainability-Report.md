@@ -34,7 +34,7 @@ This forced us to perform some reverse engineering to understand some flows so t
 
 Besides that, the quality process seems very accurate, with several tests covering the code. It is fair to say that for each contribution, most of the lines of code were adding new test scenarios. At the same time, it looks like the project has a very mature Continuous Integration (CI) pipeline based on GitHub Actions with all the checks running when a pull request (PR) is opened and blocking the merging until all checks are passing.
 
-Some of these checks are important to keep the health of the source code. Since this is an open-source project, they have many contributors, so it is important to ensure that some practices are aligned in terms of:
+Some of these checks are important to keep the health of the source code, and since this is an open-source project with many contributors, it is important to ensure that some practices are aligned in terms of:
 - Dependency Management
 - Code Formatting
 - Etc.
