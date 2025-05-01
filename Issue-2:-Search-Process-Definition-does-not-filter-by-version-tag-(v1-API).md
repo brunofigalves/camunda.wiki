@@ -18,9 +18,12 @@ The suggested solution was to add a filter for `versionTag` in the method `build
 >
 >I want to be able to fetch a process definition based on their version tag
 
--------WIP------
-
 # Design of the fix
+In BPMN, a process is a sequence of activities leading from some defined triggering event to one or more possible end states. The class `ProcessDefinition` includes information about a process, such as `name`, `version`, `bpmnProcessId`, `tenantId`, and `versionTag`, which is the attribute that this issue revolves around. The classes `ElasticSearchDao` and `OpensearchSearchableDao` include methods for searching objects, in the context of this issue, process definitions (`buildQueryOn` for Elasticsearch `search` for Opensearch). Those methods use a method `buildFiltering`, present in the classes `ElasticsearchProcessDefinitionDao` and `OpensearchProcessDefinitionDao`. This method takes in a query and builds a Elasticsearch/Opensearch query containing the filters defined in the input query.
+
+------------Need image---------------
+
+In this issue, for both `ProcessDefinitionDao`s, a `versionTag` filter was not taken into account in the `builFiltering` method for the construction of the final query. As such, any filter for `versionTag` included on the initial query would be disregarded. To fix this, the `versionTag` filter was included in both processes, allowing for the methods to identify the parameter in their filter.
 
 -------WIP----------
 
@@ -46,7 +49,7 @@ Integration tests:
 
 # Submit the fix
 
-After fixing the issue, a pull request was opened on the project's GitHub and can be found [here](https://github.com/camunda/camunda/pull/30398). After some quick feedback from the Camunda team, some requested changes were made and a new acceptance test was added, and the pull request was accepted. Although the changes were accepted, the pull request has not been merged yet, due to some issues in the CI pipeline that don't stem from the pull request's changes.
+After fixing the issue, a pull request was opened on the project's GitHub and can be found [here](https://github.com/camunda/camunda/pull/30398). After some quick feedback from the Camunda team, some requested changes were made and a new integration test was added, and the pull request was accepted. Although the changes were accepted, the pull request has not been merged yet, due to some issues in the CI pipeline that don't stem from the pull request's changes.
 
 # References
 
