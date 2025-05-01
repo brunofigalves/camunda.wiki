@@ -40,7 +40,28 @@ Integration tests:
 
 # Fix source code
 
-----------WIP-----------
+The following changes were made in order to solve this issue:
+
+1. Adding a filter for `versionTag` in `buildFiltering` in `ElasticsearchProcessDefinitionDao` and `OpensearchProcessDefinitionDao`, respectively.
+
+![elasticsearchpddao](https://github.com/user-attachments/assets/b7ca615d-6d18-46ed-9a5f-48a22a7acdeb)
+
+![opensearchpddao](https://github.com/user-attachments/assets/1a7e06a5-3aaf-4cd0-85b4-ef3312f56d72)
+
+
+2. Adding unit tests to verify the applied changes.
+
+![elasticsearchtest](https://github.com/user-attachments/assets/f9cc9923-25c6-4ea8-981f-d3583935074b)
+
+![opensearchtest_1](https://github.com/user-attachments/assets/722e22af-0d8e-4ad7-9ddf-e16acf61ab8d)
+
+![opensearchtest_2](https://github.com/user-attachments/assets/35c85556-ad5e-47b6-8187-2cf82da1ac90)
+
+3. Adding a integration test, first by adding version tags to the tested objects, and then creating a test to verify the changes.
+
+![integrationtest_1](https://github.com/user-attachments/assets/defa833f-da49-4b1c-96a4-6d0ecd508ca8)
+
+![integrationtest_2](https://github.com/user-attachments/assets/a9ce1fad-c262-4ad0-9f60-e8b1e3d258eb)
 
 # Submit the fix
 
