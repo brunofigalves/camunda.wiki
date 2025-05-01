@@ -18,7 +18,10 @@ The suggested solution was to add a filter for `versionTag` in the method `build
 
 In BPMN, a process is a sequence of activities leading from some defined triggering event to one or more possible end states. The class `ProcessDefinition` includes information about a process, such as `name`, `version`, `bpmnProcessId`, `tenantId`, and `versionTag`, which is the attribute that this issue revolves around. The classes `ElasticSearchDao` and `OpensearchSearchableDao` include methods for searching objects, in the context of this issue, process definitions (`buildQueryOn` for Elasticsearch `search` for Opensearch). Those methods use a method `buildFiltering`, present in the classes `ElasticsearchProcessDefinitionDao` and `OpensearchProcessDefinitionDao`. This method takes in a query and builds a Elasticsearch/Opensearch query containing the filters defined in the input query.
 
-![ces_class_diagram](https://github.com/user-attachments/assets/2be568c4-af78-4afe-90dd-340d726f87be)
+<p align="center">
+    <img src="https://github.com/user-attachments/assets/2be568c4-af78-4afe-90dd-340d726f87be">
+    <p align="center">Figure 1 - ProcessDefinitionDao class diagram.</p>
+</p>
 
 In this issue, for both `ProcessDefinitionDao`s, a `versionTag` filter was not taken into account in the `builFiltering` method for the construction of the final query. As such, any filter for `versionTag` included on the initial query would be disregarded. To fix this, the `versionTag` filter was included in both processes, allowing for the methods to identify the parameter in their filter.
 
@@ -44,24 +47,46 @@ The following changes were made in order to solve this issue:
 
 1. Adding a filter for `versionTag` in `buildFiltering` in `ElasticsearchProcessDefinitionDao` and `OpensearchProcessDefinitionDao`, respectively.
 
-![elasticsearchpddao](https://github.com/user-attachments/assets/b7ca615d-6d18-46ed-9a5f-48a22a7acdeb)
+<p align="center">
+    <img src="https://github.com/user-attachments/assets/b7ca615d-6d18-46ed-9a5f-48a22a7acdeb">
+    <p align="center">Figure 2 - Changes applied to Elasticsearch method.</p>
+</p>
 
-![opensearchpddao](https://github.com/user-attachments/assets/1a7e06a5-3aaf-4cd0-85b4-ef3312f56d72)
+<p align="center">
+    <img src="https://github.com/user-attachments/assets/1a7e06a5-3aaf-4cd0-85b4-ef3312f56d72">
+    <p align="center">Figure 3 - Changes applied to Opensearch method.</p>
+</p>
 
 
 2. Adding unit tests to verify the applied changes.
 
-![elasticsearchtest](https://github.com/user-attachments/assets/f9cc9923-25c6-4ea8-981f-d3583935074b)
+<p align="center">
+    <img src="https://github.com/user-attachments/assets/f9cc9923-25c6-4ea8-981f-d3583935074b">
+    <p align="center">Figure 4 - Test added for ElasticSearch.</p>
+</p>
 
-![opensearchtest_1](https://github.com/user-attachments/assets/722e22af-0d8e-4ad7-9ddf-e16acf61ab8d)
+<p align="center">
+    <img src="https://github.com/user-attachments/assets/722e22af-0d8e-4ad7-9ddf-e16acf61ab8d">
+    <p align="center">Figure 5.1 - Test added for Opensearch.</p>
+</p>
 
-![opensearchtest_2](https://github.com/user-attachments/assets/35c85556-ad5e-47b6-8187-2cf82da1ac90)
+<p align="center">
+    <img src="https://github.com/user-attachments/assets/35c85556-ad5e-47b6-8187-2cf82da1ac90">
+    <p align="center">Figure 5.2 - Test added for Opensearch.</p>
+</p>
 
 3. Adding a integration test, first by adding version tags to the tested objects, and then creating a test to verify the changes.
 
-![integrationtest_1](https://github.com/user-attachments/assets/defa833f-da49-4b1c-96a4-6d0ecd508ca8)
+<p align="center">
+    <img src="https://github.com/user-attachments/assets/defa833f-da49-4b1c-96a4-6d0ecd508ca8">
+    <p align="center">Figure 6.1 - Changes made to objects in "ProcessDefinitionDaoIT".</p>
+</p>
 
-![integrationtest_2](https://github.com/user-attachments/assets/a9ce1fad-c262-4ad0-9f60-e8b1e3d258eb)
+
+<p align="center">
+    <img src="https://github.com/user-attachments/assets/a9ce1fad-c262-4ad0-9f60-e8b1e3d258eb">
+    <p align="center">Figure 6.2 - Integration test added to "ProcessDefinitionDaoIT".</p>
+</p>
 
 # Submit the fix
 
