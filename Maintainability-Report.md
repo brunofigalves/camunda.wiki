@@ -41,7 +41,21 @@ Some of these checks are important to keep the health of the source code, and si
 
 ## 2. Documentation
 
-WIP - @Ricardo
+To assess the documentation and its value in this project, it is better to start at its `README` file. In there, we can see a brief description of Camunda and its features. This file also lists and describes the various clusters and components included in this project. Each component contains a link to the project's documentation web page, containing detailed descriptions on how they are implemented.
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/c2e6f3b0-0c40-49bb-9b04-bfc95ac56e3c" width="600"/>
+</p>
+
+However, despite this thorough documentation, the project lacks some documentation on how all the components come together in the actual source code, which may cause developers, specially new contributors, some problems in understanding the project in its full scope.
+
+On the other hand, one big advantage of this documentation is the `Contributions Guide`, which is a detailed document on how new contributors can add theirs contributions to the project, from running the program, to selecting an issue, opening pull requests and interacting with reviewers. This ensures that the contribution process occurs smoothly and consistently.
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/7e13ebe4-8986-4fca-a846-3033cef887f0" width="300"/>
+</p>
+
+Overall, this project contains extensive and detailed documentation, specially for contributions, but the volume of the project makes it difficult for new contributors to understand the program in all its components, regardless of documentation.
 
 ## 3. Community Support
 
