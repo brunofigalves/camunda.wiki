@@ -1,7 +1,6 @@
 # Project Maintainability Status
 
-**Rating:**
-Maintainability Score: C (using A–F scale)
+**Maintainability Score:** C (using A–F scale)
 
 **Assessment Summary:**
 
