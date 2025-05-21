@@ -24,7 +24,7 @@ While in Flowable, the modules are well identified, and it is clear where the en
   <img src="https://github.com/user-attachments/assets/0e0de548-7985-4ede-9f80-5ee5670d95a7" width="200"/>
 </p>
 
-In Camunda, the modules are not self-explanatory. For instance, the DMN modules are inside the Zeebe, and it looks like this module is only responsible for the workflow part, so that APIs to manage or search for process instances are a part of it, but it is not clear where.
+In Camunda, the modules are not self-explanatory. For instance, the DMN modules are inside the Zeebe, and it looks like this module is only responsible for the workflow part, so that APIs to manage or search for process instances are apart from it, but it is not clear where.
 
 <p align="center">
   <img src="https://github.com/user-attachments/assets/2031aa1c-d69b-45fc-aeae-cf94bbcd53e5" width="200"/>
@@ -34,10 +34,13 @@ This forced us to perform some reverse engineering to understand some flows so t
 
 Besides that, the quality process seems very accurate, with several tests covering the code. It is fair to say that for each contribution, most of the lines of code were adding new test scenarios. At the same time, it looks like the project has a very mature Continuous Integration (CI) pipeline based on GitHub Actions with all the checks running when a pull request (PR) is opened and blocking the merging until all checks are passing.
 
-Some of these checks are important to keep the health of the source code, and since this is an open-source project with many contributors, it is important to ensure that some practices are aligned in terms of:
+Some of these checks are important to keep the health of the source code, and since this is an open-source project with many contributors, it is important to ensure that some practices are enforced in terms of:
 - Dependency Management
 - Code Formatting
+- Test Coverage
 - Etc.
+
+Therefore, it would be good to have more diagrams explaining the overall architecture of the project to understand the main responsibilities of each module and their dependencies. This would help the code quality of the contributors' PR by providing guidance on the naming conventions, testing practices, and other relevant aspects, especially since they may be working autonomously.
 
 ## 2. Documentation
 
