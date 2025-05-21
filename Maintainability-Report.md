@@ -59,5 +59,12 @@ Overall, this project contains extensive and detailed documentation, specially f
 
 ## 3. Community Support
 
-WIP - @Pijus
+The Camunda project benefits significantly from an active and supportive community, as evidenced by interactions on its public GitHub issues. This community engagement is a key factor in the project's maintainability.
 
+Maintainers and core team members are notably responsive and actively participate in discussions. For instance, queries from potential contributors regarding issue status or requests for pull request reviews often receive timely feedback, sometimes within the same day or a couple of days. This level of engagement is encouraging, especially for newcomers. Product managers also contribute by highlighting the impact of contributions, further motivating community involvement.
+
+The project makes clear efforts to welcome new contributors, for example, by labeling certain issues as "good first issues." Our own experience contributing to the project, even as part of an academic endeavor, was met with a constructive and receptive attitude from the team. The process of submitting, reviewing, and merging contributions appears well-managed.
+
+GitHub issues serve as a transparent and effective platform for technical dialogue, progress tracking, and problem-solving. The Camunda team actively manages these discussions, ensuring issues are appropriately categorized and that fixes are integrated and, where necessary, backported.
+
+In summary, the community, particularly the core team, fosters a responsive, collaborative, and supportive environment. This is invaluable for a large open-source project, aiding contributors in navigating its complexities and positively influencing its overall maintainability.
