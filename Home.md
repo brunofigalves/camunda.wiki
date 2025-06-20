@@ -39,7 +39,7 @@ The required infrastructure is:
 
 ## Self-Assessment
 
-- Bruno Alves (up200907258) - 40.4%
-- Pijus Sadauska (up202412139) - 19.3%
-- Ricardo Sousa (up202108708) - 40.4%
+- Bruno Alves (up200907258) - 40%
+- Pijus Sadauska (up202412139) - 20%
+- Ricardo Sousa (up202108708) - 40%
 
