@@ -36,3 +36,10 @@ Camunda has several modules, so from the application, it mainly uses:
 The required infrastructure is:
 - Elasticsearch
 - RDBMS (e.g., Postgres)
+
+## Self-Assessment
+
+- Bruno Alves (up200907258) - 40.4%
+- Pijus Sadauska (up202412139) - 19.3%
+- Ricardo Sousa (up202108708) - 40.4%
+
